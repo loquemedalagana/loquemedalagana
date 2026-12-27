@@ -2,20 +2,24 @@
 
 **웹 개발 → 보안 엔지니어 · 정보보안기사 보유(2026.12)**
 
-보안을 중요하게 여기는 선임들에게 배웠고, 그 습관으로 작은 팀의 배포 환경을 직접 구성했습니다. 지금은 정보보안기사를 취득하고, 인증·인가와 네트워크 접근제어를 직접 만들어 검증하고 있습니다.
+보안을 중요하게 여기는 선임들에게 배웠고, 그 습관으로 작은 팀의 배포 환경을 직접 구성했습니다. 개발자 시절 주력 스택인 웹 프론트엔드와 REST API를 대상으로 흔히 발생할 수 있는 상황을 가정하여 취약점을 재현하고 진단해 고치는 저장소를 만들었습니다.
 
+- **진행 중인 취약점 진단:** 직접 만든 웹(Next.js)과 REST API(Nest.js)에서 접근통제 누락, IDOR, SQL 인젝션, HttpOnly 속성이 없는 쿠키 등 결함 6개를 재현하고, 결함마다 진단 보고서(재현 절차, 원인, 조치)를 작성. 다음 순서는 CSRF와 저장형 XSS
 - **실무에서 직접 구성한 것:** HTTPS(ALB + ACM), 개별 IAM 사용자 분리, GitHub Actions 배포와 시크릿 주입, OAuth 로그인과 HttpOnly 쿠키
 - **실무에서 사용한 환경:** 프로젝트 범위로 제한된 최소 권한 IAM, Secrets Manager, OAuth 2-legged/3-legged 외부 API 연동
 
 ```mermaid
 flowchart LR
-  dev["웹 개발 실무<br/>HTTPS · IAM · OAuth · 배포 자동화"]
-  cert["정보보안기사 취득<br/>2026.12"]
-  app["secure-enroll-demo<br/>인증 · 인가 결함 재현과 수정"]
-  net["ipsec-gateway-lab<br/>IPsec 터널 · 기본 거부 접근제어"]
+  dev["웹 개발 실무<br/>프론트엔드 · REST API<br/>배포 · HTTPS · IAM · OAuth"]
+  subgraph S["보안 전환: 자격 공부와 저장소를 병행"]
+    direction TB
+    cert["정보보안기사 취득<br/>2026.12"]
+    app["secure-enroll-demo<br/>웹 · REST API 취약점<br/>재현 · 진단 · 수정"]
+    net["ipsec-gateway-lab<br/>IPsec 터널<br/>기본 거부 접근제어"]
+  end
   dev --> cert
-  cert --> app
-  cert --> net
+  dev --> app
+  dev --> net
   classDef dev fill:#1D4ED8,stroke:#1E3A8A,stroke-width:2px,color:#FFFFFF
   classDef cert fill:#D97706,stroke:#92400E,stroke-width:2px,color:#FFFFFF
   classDef repo fill:#15803D,stroke:#14532D,stroke-width:2px,color:#FFFFFF
