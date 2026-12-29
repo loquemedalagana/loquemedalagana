@@ -1,49 +1,50 @@
 ### 김승원 (Seong Won Kim)
 
-**웹 개발 → 보안 엔지니어 · 정보보안기사 보유(2026.12)**
+**Security Engineer / DevSecOps · Full-Stack Background · 정보보안기사 (2026.12)**
 
-보안을 중요하게 여기는 선임들에게 배웠고, 그 습관으로 작은 팀의 배포 환경을 직접 구성했습니다. 개발자 시절 주력 스택인 웹 프론트엔드와 REST API를 대상으로 흔히 발생할 수 있는 상황을 가정하여 취약점을 재현하고 진단해 고치는 저장소를 만들었습니다.
+웹 풀스택(TypeScript · Next.js · Nest.js) 실무 경험을 바탕으로 애플리케이션과 인프라 보안을 다룹니다. 실무에서 AWS 기반 배포 환경의 접근통제, HTTPS, 인증·세션 보안을 직접 구성하고 운영했으며, 현재는 웹/API 취약점 진단 자동화, 리눅스 네트워크 보안(IPsec · nftables), 쿠버네티스 East-West 트래픽 보안(Cilium) 검증 파이프라인을 구축하고 있습니다.
 
-- **진행 중인 취약점 진단:** 직접 만든 웹(Next.js)과 REST API(Nest.js)에서 접근통제 누락, IDOR, SQL 인젝션, HttpOnly 속성이 없는 쿠키 등 결함 6개를 재현하고, 결함마다 진단 보고서(재현 절차, 원인, 조치)를 작성. 다음 순서는 CSRF와 저장형 XSS
-- **실무에서 직접 구성한 것:** HTTPS(ALB + ACM), 개별 IAM 사용자 분리, GitHub Actions 배포와 시크릿 주입, OAuth 로그인과 HttpOnly 쿠키
-- **실무에서 사용한 환경:** 프로젝트 범위로 제한된 최소 권한 IAM, Secrets Manager, OAuth 2-legged/3-legged 외부 API 연동
+#### 실무 보안 · 인프라 경험
+- **클라우드 및 접근통제:** AWS IAM 최소 권한(Least Privilege) 기반 사용자 분리, 프로젝트 단위 권한 격리, Secrets Manager를 활용한 시크릿 관리
+- **전송 및 인증 보안:** ALB + ACM 기반 HTTPS 종단 구성, OAuth 2.0(2-legged/3-legged) 외부 API 연동, HttpOnly 쿠키 기반 세션 보호
+- **배포 파이프라인:** GitHub Actions 기반 CI/CD 구축 및 환경별 시크릿 주입 자동화
 
 ```mermaid
 flowchart LR
-  dev["웹 개발 실무<br/>프론트엔드 · REST API<br/>배포 · HTTPS · IAM · OAuth"]
-  subgraph S["보안 전환: 자격 공부와 저장소를 병행"]
+  dev["웹 풀스택 & 인프라 실무<br/>Next.js · Nest.js · AWS<br/>IAM · HTTPS · OAuth · CI/CD"]
+  subgraph S["보안 엔지니어링 & 자동화 검증"]
     direction TB
-    cert["정보보안기사 취득<br/>2026.12"]
-    app["secure-enroll-demo<br/>웹 · REST API 취약점<br/>재현 · 진단 · 수정"]
-    net["ipsec-gateway-lab<br/>IPsec 터널<br/>기본 거부 접근제어"]
+    app["secure-enroll-demo<br/>웹·API 취약점 진단<br/>재현 스크립트 · CI 검증"]
+    net["ipsec-gateway-lab<br/>IPsec(strongSwan) · nftables<br/>기본 거부 정책 · 패킷 검증"]
+    k8s["k8s-eastwest-security-portfolio<br/>K8s East-West 보안<br/>Cilium NetworkPolicy"]
+    cert["정보보안기사<br/>2026.12 취득"]
   end
-  dev --> cert
   dev --> app
   dev --> net
+  dev --> k8s
+  dev --> cert
   classDef dev fill:#1D4ED8,stroke:#1E3A8A,stroke-width:2px,color:#FFFFFF
   classDef cert fill:#D97706,stroke:#92400E,stroke-width:2px,color:#FFFFFF
   classDef repo fill:#15803D,stroke:#14532D,stroke-width:2px,color:#FFFFFF
   class dev dev
   class cert cert
-  class app,net repo
+  class app,net,k8s repo
 ```
 
-#### 보안 저장소
+#### Security & Infrastructure Repositories
 
-| 저장소 | 내용 |
+| 저장소 | 주요 내용 |
 |---|---|
-| [secure-enroll-demo](https://github.com/loquemedalagana/secure-enroll-demo)<br/>[![ci](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml) | 세미나 신청 서비스를 웹(Next.js)·API(Nest.js)·DB(PostgreSQL)로 나누어 만들고, 인증과 인가의 결함을 일부러 넣은 뒤 테스트와 CI로 증명하고 고친 저장소. 결함마다 진단 보고서와 재현 스크립트가 있습니다. |
-| [ipsec-gateway-lab](https://github.com/loquemedalagana/ipsec-gateway-lab)<br/>[![lab](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml/badge.svg)](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml) | 리눅스 네트워크 네임스페이스로 만든 VPN 게이트웨이 실습. IPsec ESP 터널(strongSwan IKEv2)과 nftables 기본 거부 + 명시 허용을 패킷 캡처와 연결 매트릭스로 확인합니다. |
+| [secure-enroll-demo](https://github.com/loquemedalagana/secure-enroll-demo)<br/>[![ci](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml) | Next.js · Nest.js · PostgreSQL 기반 웹 애플리케이션의 주요 보안 취약점(접근통제 누락, IDOR, SQL Injection, 쿠키 보안 속성 미흡 등 6종)을 재현·진단·조치하고, 회귀 방지를 위해 CI 테스트로 검증하는 저장소. 결함별 진단 보고서와 재현 스크립트 포함 (CSRF · Stored XSS 확장 진행 중) |
+| [ipsec-gateway-lab](https://github.com/loquemedalagana/ipsec-gateway-lab)<br/>[![lab](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml/badge.svg)](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml) | Linux Network Namespace 기반 VPN 게이트웨이 검증 환경. strongSwan(IKEv2) IPsec ESP 터널과 nftables 기본 거부(Default Deny) 정책을 구성하고, 패킷 캡처 및 연결 매트릭스로 정책 동작을 자동 검증 |
+| [k8s-eastwest-security-portfolio](https://github.com/loquemedalagana/k8s-eastwest-security-portfolio) | Kubernetes 클러스터 내부(East-West) 트래픽 통제 및 측면 이동(Lateral Movement) 방지를 위한 네트워크 보안 포트폴리오. Cilium NetworkPolicy 기반 최소 권한 통신 제어 및 정책 검증 구성 |
 
-두 저장소의 코드와 문서 초안은 AI 도구(Claude Code)로 작성했고, 범위와 검사 항목은 직접 정해 실행 결과를 직접 확인했습니다.
+#### Application Repository
 
-#### 웹 개발 저장소
-
-| 저장소 | 내용 |
+| 저장소 | 주요 내용 |
 |---|---|
-| [image-insight](https://github.com/loquemedalagana/image-insight)<br/>[![CI](https://github.com/loquemedalagana/image-insight/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/loquemedalagana/image-insight/actions/workflows/ci.yml) | JPG의 이미지 정보와 EXIF를 추출해 GraphQL API와 갤러리로 보여 주는 Next.js 15 개인 프로젝트. 2025년에 AI 도구 없이 1인 개발했습니다. |
+| [image-insight](https://github.com/loquemedalagana/image-insight)<br/>[![CI](https://github.com/loquemedalagana/image-insight/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/loquemedalagana/image-insight/actions/workflows/ci.yml) | JPG 이미지 메타데이터 및 EXIF 정보를 추출해 GraphQL API와 웹 갤러리로 제공하는 Next.js 15 단독 개발 프로젝트 |
 
-#### 기술
-
-- 보안: 접근통제(RBAC/ABAC), OAuth, IPsec, nftables, 쿠버네티스 네트워크 정책(Cilium), GitHub Actions 하드닝
-- 웹: TypeScript, React, Next.js, Nest.js, Spring, GraphQL, PostgreSQL, AWS
+#### Tech Stack
+- **Security & Infra:** RBAC/ABAC, OAuth 2.0, AWS(IAM, ALB, ACM, Secrets Manager), IPsec(strongSwan), nftables, Kubernetes NetworkPolicy(Cilium), GitHub Actions Hardening
+- **Development:** TypeScript, React, Next.js, Nest.js, Spring, GraphQL, PostgreSQL
