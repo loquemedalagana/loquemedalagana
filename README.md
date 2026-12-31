@@ -1,6 +1,8 @@
 ### 김승원 (Seong Won Kim)
 
-**Security Engineer / DevSecOps · Full-Stack Background · 정보보안기사 (2026.12)**
+**Security Engineer / DevSecOps · Full-Stack Background · 정보보안기사 (2026.12) · NCP-Security (2027.01)**
+
+<img src="https://raw.githubusercontent.com/loquemedalagana/loquemedalagana/main/NCP-SEC.png" alt="NAVER Cloud Platform Certified Professional Security" height="40" />
 
 웹 풀스택(TypeScript · Next.js · Nest.js) 실무 경험을 바탕으로 애플리케이션과 인프라 보안을 다룹니다. 실무에서 AWS 기반 배포 환경의 접근통제, HTTPS, 인증·세션 보안을 직접 구성하고 운영했으며, 현재는 웹/API 취약점 진단 자동화, 리눅스 네트워크 보안(IPsec · nftables), 쿠버네티스 East-West 트래픽 보안(Cilium) 검증 파이프라인을 구축하고 있습니다.
 
@@ -18,16 +20,18 @@ flowchart LR
     net["ipsec-gateway-lab<br/>IPsec(strongSwan) · nftables<br/>기본 거부 정책 · 패킷 검증"]
     k8s["k8s-eastwest-security-portfolio<br/>K8s East-West 보안<br/>Cilium NetworkPolicy"]
     cert["정보보안기사<br/>2026.12 취득"]
+    ncp["NCP-Security<br/>2026.12 취득"]
   end
   dev --> app
   dev --> net
   dev --> k8s
   dev --> cert
+  dev --> ncp
   classDef dev fill:#1D4ED8,stroke:#1E3A8A,stroke-width:2px,color:#FFFFFF
   classDef cert fill:#D97706,stroke:#92400E,stroke-width:2px,color:#FFFFFF
   classDef repo fill:#15803D,stroke:#14532D,stroke-width:2px,color:#FFFFFF
   class dev dev
-  class cert cert
+  class cert,ncp cert
   class app,net,k8s repo
 ```
 
