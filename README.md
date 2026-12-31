@@ -20,7 +20,7 @@ flowchart LR
     net["ipsec-gateway-lab<br/>IPsec(strongSwan) · nftables<br/>기본 거부 정책 · 패킷 검증"]
     k8s["k8s-eastwest-security-portfolio<br/>K8s East-West 보안<br/>Cilium NetworkPolicy"]
     cert["정보보안기사<br/>2026.12 취득"]
-    ncp["NCP-Security<br/>2026.12 취득"]
+    ncp["NCP-Security<br/>2027.01 취득"]
   end
   dev --> app
   dev --> net
@@ -39,9 +39,9 @@ flowchart LR
 
 | 저장소 | 주요 내용 |
 |---|---|
-| [secure-enroll-demo](https://github.com/loquemedalagana/secure-enroll-demo)<br/>[![ci](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml) | Next.js · Nest.js · PostgreSQL 기반 웹 애플리케이션의 주요 보안 취약점(접근통제 누락, IDOR, SQL Injection, 쿠키 보안 속성 미흡 등 6종)을 재현·진단·조치하고, 회귀 방지를 위해 CI 테스트로 검증하는 저장소. 결함별 진단 보고서와 재현 스크립트 포함 (CSRF · Stored XSS 확장 진행 중) |
+| [secure-enroll-demo](https://github.com/loquemedalagana/secure-enroll-demo)<br/>[![ci](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/loquemedalagana/secure-enroll-demo/actions/workflows/ci.yml) | Next.js · Nest.js · PostgreSQL 기반 웹 애플리케이션의 주요 보안 취약점(접근통제 누락, IDOR, SQL Injection, 쿠키 보안 속성 미흡, CSRF, Stored XSS 등 8종)을 재현·진단·조치하고, 회귀 방지를 위해 CI 테스트로 검증하는 저장소. 결함별 진단 보고서와 재현 스크립트 포함 |
 | [ipsec-gateway-lab](https://github.com/loquemedalagana/ipsec-gateway-lab)<br/>[![lab](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml/badge.svg)](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml) | Linux Network Namespace 기반 VPN 게이트웨이 검증 환경. strongSwan(IKEv2) IPsec ESP 터널과 nftables 기본 거부(Default Deny) 정책을 구성하고, 패킷 캡처 및 연결 매트릭스로 정책 동작을 자동 검증 |
-| [k8s-eastwest-security-portfolio](https://github.com/loquemedalagana/k8s-eastwest-security-portfolio) | Kubernetes 클러스터 내부(East-West) 트래픽 통제 및 측면 이동(Lateral Movement) 방지를 위한 네트워크 보안 포트폴리오. Cilium NetworkPolicy 기반 최소 권한 통신 제어 및 정책 검증 구성 |
+| [k8s-eastwest-security-portfolio](https://github.com/loquemedalagana/k8s-eastwest-security-portfolio) | Kubernetes 클러스터 내부(East-West) 트래픽 통제 및 측면 이동(Lateral Movement) 방지를 위한 네트워크 보안 포트폴리오. Cilium NetworkPolicy 기반 최소 권한 통신 제어 및 정책 검증 구성. 법학 전공자와 협업해 설계 요소를 ISMS-P 인증기준 6개 항목에 매핑 |
 
 #### Application Repository
 
