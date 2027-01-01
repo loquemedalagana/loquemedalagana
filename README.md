@@ -7,7 +7,7 @@
 웹 풀스택(TypeScript · Next.js · Nest.js) 실무 경험을 바탕으로 애플리케이션과 인프라 보안을 다룹니다. 실무에서 AWS 기반 배포 환경의 접근통제, HTTPS, 인증·세션 보안을 직접 구성하고 운영했으며, 현재는 웹/API 취약점 진단 자동화, 리눅스 네트워크 보안(IPsec · nftables), 쿠버네티스 East-West 트래픽 보안(Cilium) 검증 파이프라인을 구축하고 있습니다.
 
 #### 실무 보안 · 인프라 경험
-- **클라우드 및 접근통제:** AWS 개별 IAM 사용자 분리, 프로젝트 단위 권한 격리, Secrets Manager를 활용한 시크릿 관리
+- **클라우드 및 접근통제:** AWS 담당 영역별 IAM 권한 분리, 프로젝트 단위 권한 격리, Secrets Manager를 활용한 시크릿 관리
 - **전송 및 인증 보안:** ALB + ACM 기반 HTTPS 종단 구성, OAuth 2.0(2-legged/3-legged) 외부 API 연동, HttpOnly 쿠키 기반 세션 보호
 - **배포 파이프라인:** GitHub Actions 기반 CI/CD 구축 및 환경별 시크릿 주입 자동화
 
