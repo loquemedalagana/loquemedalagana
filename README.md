@@ -7,7 +7,7 @@
 웹 풀스택(TypeScript · Next.js · Nest.js) 실무 경험을 바탕으로 애플리케이션과 인프라 보안을 다룹니다. 실무에서 AWS 기반 배포 환경의 접근통제, HTTPS, 인증·세션 보안을 직접 구성하고 운영했으며, 현재는 웹/API 취약점 진단 자동화, 리눅스 네트워크 보안(IPsec · nftables), 쿠버네티스 East-West 트래픽 보안(Cilium) 검증 파이프라인을 구축하고 있습니다.
 
 #### 실무 보안 · 인프라 경험
-- **클라우드 및 접근통제:** AWS IAM 최소 권한(Least Privilege) 기반 사용자 분리, 프로젝트 단위 권한 격리, Secrets Manager를 활용한 시크릿 관리
+- **클라우드 및 접근통제:** AWS 개별 IAM 사용자 분리, 프로젝트 단위 권한 격리, Secrets Manager를 활용한 시크릿 관리
 - **전송 및 인증 보안:** ALB + ACM 기반 HTTPS 종단 구성, OAuth 2.0(2-legged/3-legged) 외부 API 연동, HttpOnly 쿠키 기반 세션 보호
 - **배포 파이프라인:** GitHub Actions 기반 CI/CD 구축 및 환경별 시크릿 주입 자동화
 
@@ -43,11 +43,12 @@ flowchart LR
 | [ipsec-gateway-lab](https://github.com/loquemedalagana/ipsec-gateway-lab)<br/>[![lab](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml/badge.svg)](https://github.com/loquemedalagana/ipsec-gateway-lab/actions/workflows/lab.yml) | Linux Network Namespace 기반 VPN 게이트웨이 검증 환경. strongSwan(IKEv2) IPsec ESP 터널과 nftables 기본 거부(Default Deny) 정책을 구성하고, 패킷 캡처 및 연결 매트릭스로 정책 동작을 자동 검증 |
 | [k8s-eastwest-security-portfolio](https://github.com/loquemedalagana/k8s-eastwest-security-portfolio) | Kubernetes 클러스터 내부(East-West) 트래픽 통제 및 측면 이동(Lateral Movement) 방지를 위한 네트워크 보안 포트폴리오. Cilium NetworkPolicy 기반 최소 권한 통신 제어 및 정책 검증 구성. 법학 전공자와 협업해 설계 요소를 ISMS-P 인증기준 6개 항목에 매핑 |
 
-#### Application Repository
+#### Application Repositories
 
 | 저장소 | 주요 내용 |
 |---|---|
 | [image-insight](https://github.com/loquemedalagana/image-insight)<br/>[![CI](https://github.com/loquemedalagana/image-insight/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/loquemedalagana/image-insight/actions/workflows/ci.yml) | JPG 이미지 메타데이터 및 EXIF 정보를 추출해 GraphQL API와 웹 갤러리로 제공하는 Next.js 15 단독 개발 프로젝트 |
+| [wgpu_start](https://github.com/loquemedalagana/wgpu_start) | TypeScript와 WebGPU(WGSL)로 작성한 렌더링 실습(2023). 렌더 파이프라인, Depth Buffer, MVP(Model-View-Projection) 행렬을 구성해 3D 큐브를 렌더링 |
 
 #### Tech Stack
 - **Security & Infra:** RBAC/ABAC, OAuth 2.0, AWS(IAM, ALB, ACM, Secrets Manager), IPsec(strongSwan), nftables, Kubernetes NetworkPolicy(Cilium), GitHub Actions Hardening
